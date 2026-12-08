@@ -7,13 +7,6 @@
   var CATS = { sneaker: 'رياضي', heel: 'كعب', boot: 'بوت', formal: 'كلاسيك', sandal: 'صنادل' };
   var FOR = { women: 'نسائي', men: 'رجالي', kids: 'أطفال' };
   var SIZES = { women: ['36', '37', '38', '39', '40', '41'], men: ['40', '41', '42', '43', '44', '45'], kids: ['28', '29', '30', '31', '32', '33'] };
-  var SHAPE = {
-    sneaker: { vb: '0 0 120 80', d: 'M10 48C10 40 16 34 24 34L40 30C46 22 54 22 60 30C66 38 80 40 96 46C108 50 112 54 112 60L112 64L10 64Z', extra: '<path d="M10 58h102v7H10z" fill="#fff" stroke="#3a3a40" stroke-width="1.5"/><path d="M42 32l14 8M50 28l14 9" stroke="#3a3a40" stroke-width="1.5"/>' },
-    heel: { vb: '0 0 120 80', d: 'M12 20L30 20C32 38 46 46 74 48C96 49 112 52 112 58C112 62 106 62 100 62L60 62C46 62 34 58 28 50L26 72L18 72L18 30Z' },
-    boot: { vb: '0 0 120 80', d: 'M30 8L58 8L60 44C74 48 102 50 110 56L110 66L22 66L22 30Z', extra: '<path d="M22 60h88v7H22z" fill="#fff" stroke="#3a3a40" stroke-width="1.5"/>' },
-    formal: { vb: '0 0 120 80', d: 'M10 48C10 42 14 40 20 40L40 38C48 34 60 34 68 40C84 44 108 48 112 56L112 62L10 62Z', extra: '<path d="M10 58h102v5H10z" fill="#3a3a40"/>' },
-    sandal: { vb: '0 0 120 80', d: 'M10 58C10 52 20 50 40 50L100 46C112 46 114 54 108 58L16 64C10 64 10 62 10 58Z', extra: '<path d="M44 50C46 30 68 30 70 48M72 48C74 36 88 36 90 46" fill="none" stroke="#3a3a40" stroke-width="5" stroke-linecap="round"/>' }
-  };
   var DESC = {
     sneaker: 'نعل خفيف ومرن وبطانة تتنفس، مريح لمشي اليوم كله.',
     heel: 'كعب ثابت ومريح مع بطانة ناعمة، يناسب السهرات والمناسبات.',
@@ -58,15 +51,11 @@
   }
 
   /* ---------- Shared pieces ---------- */
-  function art(p, hex) {
-    var s = SHAPE[p.cat];
-    return '<svg viewBox="' + s.vb + '" aria-hidden="true"><path d="' + s.d + '" fill="' + hex + '" stroke="#3a3a40" stroke-width="1.5"/>' + (s.extra || '') + '</svg>';
-  }
-  function photo(p) { return '<img src="' + p.photo + '" alt="' + p.name + '" loading="lazy" onerror="this.remove()">'; }
+  function photo(p) { return '<img src="' + p.photo + '" alt="' + p.name + '" loading="lazy" decoding="async" onload="this.classList.add(\'in\')">'; }
   function card(p) {
     var dots = p.colors.map(function (c) { return '<span class="dot" style="--s:' + c.hex + '" title="' + c.name + '"></span>'; }).join('');
     return '<article class="p"><a class="p__img" href="product.html?id=' + p.id + '" style="--bg:' + p.tint + '" aria-label="' + p.name + '">' +
-      (p.tag ? '<span class="tag' + (p.old ? ' tag--red' : '') + '">' + p.tag + '</span>' : '') + art(p, p.colors[0].hex) + photo(p) + '</a>' +
+      (p.tag ? '<span class="tag' + (p.old ? ' tag--red' : '') + '">' + p.tag + '</span>' : '') + photo(p) + '</a>' +
       '<div class="p__info"><div class="p__row"><h3><a href="product.html?id=' + p.id + '">' + p.name + '</a></h3><span class="price">' + money(p.price) + (p.old ? '<s>' + ar(p.old) + '</s>' : '') + '</span></div>' +
       '<div class="dots">' + dots + '</div></div></article>';
   }
@@ -79,7 +68,7 @@
     document.body.insertAdjacentHTML('afterbegin',
       '<div class="marquee" aria-hidden="true"><div>' + mq + '</div></div><div class="wrap"><header class="head"><nav aria-label="القائمة">' + nav + '</nav>' +
       '<a class="logo" href="index.html">خطوة<b>.</b></a><a class="head__cart" href="cart.html">السلة <i id="cartn">' + ar(count()) + '</i></a></header></div>');
-    document.body.insertAdjacentHTML('beforeend', '<footer class="foot"><b>خطوة.</b>جميع الحقوق محفوظة ٢٠٢٦</footer>');
+    document.body.insertAdjacentHTML('beforeend', '<footer class="foot"><b>خطوة.</b>جميع الحقوق محفوظة ٢٠٢٦ · نموذج الحذاء ثلاثي الأبعاد: Shopify (CC BY 4.0)</footer>');
   }
   function tabs(active, f) {
     var link = function (c) { var u = new URLSearchParams(); if (f) u.set('for', f); if (c) u.set('cat', c); var s = u.toString(); return 'shop.html' + (s ? '?' + s : ''); };
@@ -119,7 +108,7 @@
       function draw() {
         var c = p.colors[st.color];
         el.innerHTML =
-          '<div class="pd__img" style="--bg:' + p.tint + '">' + (p.tag ? '<span class="tag' + (p.old ? ' tag--red' : '') + '">' + p.tag + '</span>' : '') + art(p, c.hex) + photo(p) + '</div>' +
+          '<div class="pd__img" style="--bg:' + p.tint + '">' + (p.tag ? '<span class="tag' + (p.old ? ' tag--red' : '') + '">' + p.tag + '</span>' : '') + photo(p) + '</div>' +
           '<div class="pd__info"><p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="shop.html?for=' + p.for + '">' + FOR[p.for] + '</a> / <a href="shop.html?cat=' + p.cat + '">' + CATS[p.cat] + '</a></p>' +
           '<h1>' + p.name + '</h1><p class="price price--big">' + money(p.price) + (p.old ? '<s>' + ar(p.old) + '</s>' : '') + '</p><p class="desc">' + DESC[p.cat] + '</p>' +
           '<div class="opt"><b>اللون: ' + c.name + '</b><div class="opt__row">' + p.colors.map(function (x, i) { return '<button class="sw2' + (i === st.color ? ' on' : '') + '" data-c="' + i + '" style="--s:' + x.hex + '" aria-label="' + x.name + '" aria-pressed="' + (i === st.color) + '"></button>'; }).join('') + '</div></div>' +
@@ -151,7 +140,7 @@
         var rows = cart.map(function (i, idx) {
           var p = byId(i.id), line = p.price * i.qty; total += line;
           var hex = (p.colors.filter(function (c) { return c.name === i.color; })[0] || p.colors[0]).hex;
-          return '<div class="crow"><a class="crow__img" href="product.html?id=' + p.id + '" style="--bg:' + p.tint + '">' + art(p, hex) + photo(p) + '</a>' +
+          return '<div class="crow"><a class="crow__img" href="product.html?id=' + p.id + '" style="--bg:' + p.tint + '">' + photo(p) + '</a>' +
             '<div><h3><a href="product.html?id=' + p.id + '">' + p.name + '</a></h3><small>' + i.color + ' · مقاس ' + ar(i.size) + '</small>' +
             '<div class="qty2"><button data-i="' + idx + '" data-d="-1" aria-label="نقص">−</button><output>' + ar(i.qty) + '</output><button data-i="' + idx + '" data-d="1" aria-label="زيادة">+</button></div></div>' +
             '<div class="crow__end"><strong>' + money(line) + '</strong><button class="link" data-i="' + idx + '" data-d="0">حذف</button></div></div>';

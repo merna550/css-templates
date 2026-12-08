@@ -67,7 +67,7 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; text
 .stage__colors button { width: 26px; height: 26px; border-radius: 50%; border: 0; background: var(--s); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); cursor: pointer; transition: transform .25s var(--ease); }
 .stage__colors button:hover { transform: scale(1.18); }
 .stage__colors button.on { outline: 2px solid var(--ink); outline-offset: 3px; }
-.stage .stamp { position: absolute; z-index: 2; inset-inline-start: 14px; bottom: 76px; width: 78px; height: 78px; border-radius: 50%; background: #fff; box-shadow: var(--shadow); display: grid; place-items: center; text-align: center; font-weight: 800; font-size: 13px; line-height: 1.25; color: var(--accent-d); animation: turn 16s linear infinite; pointer-events: none; }
+.stage .stamp { position: absolute; z-index: 2; inset-inline-start: 16px; top: 16px; width: 70px; height: 70px; border-radius: 50%; background: #fff; box-shadow: var(--shadow); display: grid; place-items: center; text-align: center; font-weight: 800; font-size: 13px; line-height: 1.25; color: var(--accent-d); animation: turn 16s linear infinite; pointer-events: none; }
 @keyframes turn { to { transform: rotate(360deg); } }
 
 /* ---------- التصنيفات ---------- */
@@ -88,8 +88,6 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; text
 .p { padding: 10px; background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); transition: transform .35s var(--ease), box-shadow .35s; }
 .p:hover { transform: translateY(-6px); box-shadow: var(--shadow-h); }
 .p__img { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: 20px; background: var(--bg); overflow: hidden; }
-.p__img svg { position: relative; width: 72%; transition: transform .6s var(--ease); }
-.p:hover .p__img svg { transform: scale(1.07) translateY(-4px); }
 .p__img img, .pd__img img, .crow__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .p:hover .p__img img { transform: scale(1.05); }
 .tag { position: absolute; top: 12px; inset-inline-start: 12px; z-index: 3; padding: 2px 14px; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--ink); font-size: 13px; font-weight: 700; box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
@@ -112,8 +110,6 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; text
 .look a img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
 .look a span { position: relative; z-index: 2; font-family: var(--font-display); font-size: 21px; transition: transform .3s var(--ease); }
 .look a:hover span { transform: translateX(-6px); }
-.look a svg { position: absolute; z-index: 2; width: 46%; inset-inline-end: 12px; top: 8px; opacity: .8; transition: transform .6s var(--ease); }
-.look a:hover svg { transform: scale(1.1) rotate(4deg); }
 .look a:nth-child(1) { grid-column: span 3; grid-row: span 3; --g: #9bb094; }
 .look a:nth-child(2) { grid-column: span 3; grid-row: span 2; --g: #e6a08f; }
 .look a:nth-child(3) { grid-column: span 2; --g: #8e98ab; }
@@ -146,7 +142,6 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; text
 /* ---------- تفاصيل المنتج ---------- */
 .pd { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-block: 28px; align-items: start; }
 .pd__img { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: 34px; background: var(--bg); overflow: hidden; box-shadow: var(--shadow); }
-.pd__img svg { position: relative; width: 70%; }
 .crumbs { margin: 0 0 8px; color: var(--mute); font-size: 14px; }
 .crumbs a:hover { color: var(--accent-d); }
 .pd h1 { font-size: clamp(30px, 4.6vw, 46px); font-weight: 800; line-height: 1.15; }
@@ -174,7 +169,6 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; text
 .cart > .empty { grid-column: 1 / -1; }
 .crow { display: grid; grid-template-columns: 92px 1fr auto; gap: 16px; align-items: center; margin-bottom: 14px; padding: 12px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow); }
 .crow__img { position: relative; overflow: hidden; display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: 16px; background: var(--bg); }
-.crow__img svg { position: relative; width: 72%; }
 .crow h3 { font-size: 18px; font-weight: 600; }
 .crow small { display: block; margin-bottom: 8px; color: var(--mute); }
 .crow__end { display: grid; gap: 8px; text-align: end; padding-inline-end: 8px; }
@@ -205,3 +199,18 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; text
   .sum { position: static; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* تحميل الصور: يظهر وميض ناعم لحد ما الصورة توصل */
+@keyframes shim { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.p__img, .pd__img, .crow__img, .look a { background: linear-gradient(100deg, #ece7e0 30%, #f8f5f1 50%, #ece7e0 70%) 0 0 / 200% 100%; animation: shim 1.6s linear infinite; }
+.p__img img, .pd__img img, .crow__img img, .look a img { opacity: 0; transition: opacity .6s var(--ease), transform .8s var(--ease); }
+.p__img img.in, .pd__img img.in, .crow__img img.in, .look a img.in { opacity: 1; }
+.look a { background-color: #ece7e0; }
+.p__img:has(img.in), .pd__img:has(img.in), .crow__img:has(img.in), .look a:has(img.in) { animation: none; background: var(--bg, #ece7e0); }
+@media (prefers-reduced-motion: reduce) { .p__img, .pd__img, .crow__img, .look a, .stage__loader i { animation: none; } }
+/* تحميل الحذاء ثلاثي الأبعاد */
+.stage__loader { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; transition: opacity .5s; pointer-events: none; }
+.stage__loader i { width: 46px; height: 46px; border-radius: 50%; border: 4px solid rgba(43, 43, 48, .12); border-top-color: var(--accent); animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.stage.is-ready .stage__loader { opacity: 0; }
+.stage__hint { transition: opacity .4s; } .stage.is-loading .stage__hint { opacity: 0; }
