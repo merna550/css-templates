@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قالب تِك للإلكترونيات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="top__logo" href="#">تِك<b>.</b></a>
+    <form class="top__search" onsubmit="return false"><input type="search" placeholder="ابحث عن جوال، لابتوب، سماعة..." aria-label="بحث"><button>بحث</button></form>
+    <nav class="top__links" aria-label="روابط"><a href="#">تتبع الطلب</a><a href="#">المفضلة</a><a href="#">السلة (٢)</a></nav>
+  </div>
+</header>
+<nav class="menu" aria-label="الأقسام"><div class="wrap"><ul><li><a href="#">عروض اليوم</a></li><li><a href="#">جوالات</a></li><li><a href="#">لابتوبات</a></li><li><a href="#">سماعات</a></li><li><a href="#">ساعات ذكية</a></li><li><a href="#">ألعاب</a></li><li><a href="#">إكسسوارات</a></li></ul></div></nav>
+
+<main class="wrap">
+
+  <section class="bento" aria-label="أبرز العروض">
+    <a class="tile tile--main" href="#">
+      <svg viewBox="0 0 220 160" fill="none"><rect x="10" y="10" width="200" height="120" rx="10" fill="#2b3746" stroke="#52627a" stroke-width="3"/><rect x="22" y="22" width="176" height="96" rx="4" fill="#ff5a1f" opacity=".9"/><path d="M0 140h220l-14 14H14z" fill="#52627a"/></svg>
+      <h2>لابتوبات جديدة بأداء أقوى</h2><small>معالج حديث، ١٦ جيجا رام، بطارية تدوم ١٢ ساعة</small><span class="btn">تسوّق الآن</span>
+    </a>
+    <a class="tile tile--phone" href="#"><svg viewBox="0 0 60 110" fill="none"><rect x="4" y="4" width="52" height="102" rx="10" fill="#101418"/><rect x="9" y="12" width="42" height="86" rx="4" fill="#ff5a1f"/></svg><h3>جوالات</h3><small>من ٩٩٠ ر.س</small></a>
+    <a class="tile tile--watch" href="#"><svg viewBox="0 0 70 110" fill="none"><rect x="18" y="2" width="34" height="106" rx="8" fill="#9db4d6"/><rect x="6" y="28" width="58" height="54" rx="14" fill="#1c2530"/><rect x="12" y="34" width="46" height="42" rx="8" fill="#4a90e2"/></svg><h3>ساعات ذكية</h3><small>من ٣٤٠ ر.س</small></a>
+    <a class="tile tile--audio" href="#"><svg viewBox="0 0 100 100" fill="none"><path d="M18 60V50a32 32 0 0164 0v10" stroke="#1f7a3a" stroke-width="8"/><rect x="10" y="56" width="20" height="32" rx="8" fill="#1f7a3a"/><rect x="70" y="56" width="20" height="32" rx="8" fill="#1f7a3a"/></svg><h3>سماعات</h3><small>من ١٢٠ ر.س</small></a>
+    <a class="tile tile--deal" href="#"><b>٥٠٪</b><h3>عرض الساعة</h3><small>ينتهي اليوم منتصف الليل</small></a>
+  </section>
+
+  <div class="shop">
+    <aside class="filters" aria-label="تصفية المنتجات">
+      <h3>تصفية النتائج</h3>
+      <details open><summary>العلامة التجارية</summary><label><input type="checkbox" checked> نوفا</label><label><input type="checkbox"> أوريون</label><label><input type="checkbox"> فيكتور</label></details>
+      <details open><summary>السعر</summary><input type="range" min="0" max="10000" value="6000" aria-label="الحد الأعلى للسعر"><label>حتى ٦٬٠٠٠ ر.س</label></details>
+      <details><summary>الذاكرة</summary><label><input type="checkbox"> ٨ جيجا</label><label><input type="checkbox"> ١٦ جيجا</label><label><input type="checkbox"> ٣٢ جيجا</label></details>
+      <details><summary>التوفر</summary><label><input type="checkbox" checked> متوفر الآن</label></details>
+    </aside>
+
+    <section>
+      <div class="list__head"><h2>لابتوبات</h2><select aria-label="الترتيب"><option>الأكثر مبيعاً</option><option>الأقل سعراً</option><option>الأعلى تقييماً</option></select></div>
+      <div class="rows">
+
+        <article class="prod">
+          <div class="prod__img" style="--bg:#e8edf5"><span class="prod__flag">-١٥٪</span><svg viewBox="0 0 120 80" fill="none"><rect x="14" y="6" width="92" height="56" rx="6" fill="#1c2530"/><rect x="20" y="12" width="80" height="44" rx="2" fill="#4a90e2"/><path d="M2 68h116l-8 8H10z" fill="#9aa7b8"/></svg></div>
+          <div><h3>نوفا بوك برو ١٤</h3><div class="rate"><b>★★★★★</b> ٤٫٨ (٢١٤ تقييم)</div><ul class="specs"><li>رام ١٦ جيجا</li><li>تخزين ٥١٢ جيجا</li><li>شاشة ١٤ بوصة</li><li>بطارية ١٢ ساعة</li></ul><span class="stock">متوفر، يوصل خلال يومين</span></div>
+          <div class="buy"><s>٥٬٢٠٠ ر.س</s><strong>٤٬٤٢٠ ر.س</strong><small>شامل الضريبة</small><button>أضف إلى السلة</button></div>
+        </article>
+
+        <article class="prod">
+          <div class="prod__img" style="--bg:#fdeee7"><span class="prod__flag">جديد</span><svg viewBox="0 0 120 80" fill="none"><rect x="14" y="6" width="92" height="56" rx="6" fill="#2a1d18"/><rect x="20" y="12" width="80" height="44" rx="2" fill="#ff5a1f"/><path d="M2 68h116l-8 8H10z" fill="#c4a99c"/></svg></div>
+          <div><h3>أوريون جيمر ١٥</h3><div class="rate"><b>★★★★☆</b> ٤٫٥ (١٤٨ تقييم)</div><ul class="specs"><li>رام ٣٢ جيجا</li><li>كرت شاشة ٨ جيجا</li><li>شاشة ١٦٥ هرتز</li></ul><span class="stock">متوفر، آخر ٣ قطع</span></div>
+          <div class="buy"><strong>٧٬٩٩٠ ر.س</strong><small>شامل الضريبة</small><button>أضف إلى السلة</button></div>
+        </article>
+
+        <article class="prod">
+          <div class="prod__img" style="--bg:#eaf4ec"><svg viewBox="0 0 120 80" fill="none"><rect x="14" y="6" width="92" height="56" rx="6" fill="#16301f"/><rect x="20" y="12" width="80" height="44" rx="2" fill="#2fb55f"/><path d="M2 68h116l-8 8H10z" fill="#9bbfa8"/></svg></div>
+          <div><h3>فيكتور لايت ١٣</h3><div class="rate"><b>★★★★☆</b> ٤٫٣ (٩٦ تقييم)</div><ul class="specs"><li>رام ٨ جيجا</li><li>تخزين ٢٥٦ جيجا</li><li>وزن ١٫١ كجم</li></ul><span class="stock">متوفر، يوصل خلال ٣ أيام</span></div>
+          <div class="buy"><strong>٢٬٩٥٠ ر.س</strong><small>شامل الضريبة</small><button>أضف إلى السلة</button></div>
+        </article>
+
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot"><b>تِك.</b>أجهزة أصلية بضمان معتمد · جميع الحقوق محفوظة ٢٠٢٦</footer>
+
+</body>
+</html>

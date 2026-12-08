@@ -1,0 +1,99 @@
+/* ==========================================================
+   قالب «حلا» - حلويات وكيك وقهوة (concept template)
+   الحركات: رشّات تتساقط، موجة تتحرك، بطاقات تنقلب 3D، بخار قهوة، زر سائل
+   ========================================================== */
+:root {
+  --cream: #fff6ec;
+  --pink: #ffc9d6;
+  --berry: #e0476f;
+  --choco: #4a2c2a;
+  --caramel: #e9a15a;
+  --mint: #bfe8d5;
+  --font-display: 'Lalezar', 'Tajawal', sans-serif;
+  --font: 'Tajawal', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--choco); font-family: var(--font); line-height: 1.7; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+.wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
+
+.head { display: flex; align-items: center; justify-content: space-between; padding-block: 18px; position: relative; z-index: 3; }
+.head__logo { font-family: var(--font-display); font-size: 34px; color: var(--berry); }
+.head nav { display: flex; gap: 24px; font-weight: 700; }
+.head nav a { position: relative; }
+.head nav a::after { content: ""; position: absolute; inset-inline: 0; bottom: -4px; height: 4px; border-radius: 4px; background: var(--caramel); transform: scale(0); transition: transform .3s cubic-bezier(.3, 1.8, .5, 1); }
+.head nav a:hover::after { transform: scale(1); }
+
+/* Hero with falling sprinkles */
+.hero { position: relative; background: var(--pink); overflow: hidden; isolation: isolate; }
+.sprinkles { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.sprinkles i { position: absolute; top: -30px; width: 8px; height: 22px; border-radius: 6px; background: var(--c); left: var(--x); animation: fall var(--d) linear infinite; animation-delay: var(--w); transform: rotate(var(--r)); }
+@keyframes fall { to { transform: translateY(560px) rotate(calc(var(--r) + 360deg)); } }
+.hero__row { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 20px; padding-block: 20px 90px; }
+.hero h1 { font-size: clamp(40px, 6.500vw, 72px); line-height: 1.2; color: var(--choco); }
+.hero h1 b { color: var(--berry); font-weight: 400; display: inline-block; animation: wobble 2.800s ease-in-out infinite; }
+@keyframes wobble { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) scale(1.06); } }
+.hero p { margin: 8px 0 26px; font-size: 18px; max-width: 38ch; }
+
+/* Liquid fill button */
+.btn { position: relative; display: inline-block; padding: 14px 38px; border-radius: 999px; background: var(--choco); color: #fff; font-weight: 800; overflow: hidden; isolation: isolate; transition: transform .2s; }
+.btn::before { content: ""; position: absolute; inset-inline: -10%; top: 100%; height: 140%; background: var(--berry); border-radius: 45% 45% 0 0; z-index: -1; transition: top .6s cubic-bezier(.3, .9, .3, 1); }
+.btn:hover::before { top: -10%; }
+.btn:active { transform: scale(.95); }
+
+/* Cake with floating cherry */
+.cake { position: relative; display: grid; place-items: center; height: 340px; }
+.cake svg { width: min(300px, 90%); }
+.cake .cherry { animation: bounce 2s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+@keyframes bounce { 50% { transform: translateY(-12px); } }
+
+/* Animated wave divider */
+.wave { position: absolute; bottom: -1px; inset-inline: 0; height: 70px; overflow: hidden; line-height: 0; }
+.wave svg { width: 200%; height: 100%; animation: drift 9s linear infinite; }
+@keyframes drift { to { transform: translateX(50%); } }
+
+/* Flip cards */
+.section { padding-block: 40px; }
+.section h2 { font-size: 40px; text-align: center; color: var(--berry); margin-bottom: 4px; }
+.section > p { text-align: center; margin: 0 0 28px; opacity: .75; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+.flip { perspective: 900px; height: 330px; }
+.flip__in { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3, .9, .3, 1); }
+.flip:hover .flip__in, .flip:focus-within .flip__in { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 26px; padding: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.face--front { background: var(--bg); box-shadow: 0 10px 0 rgba(74, 44, 42, .12); }
+.face--front svg { width: 120px; margin-bottom: 10px; animation: sway 4s ease-in-out infinite; }
+@keyframes sway { 50% { transform: rotate(5deg) translateY(-6px); } }
+.face--front h3 { font-size: 26px; }
+.face--front .price { font-weight: 800; color: var(--berry); font-size: 20px; }
+.face--back { background: var(--choco); color: #fff; transform: rotateY(180deg); }
+.face--back h3 { color: var(--pink); font-size: 24px; margin-bottom: 6px; }
+.face--back ul { list-style: none; padding: 0; margin: 0 0 14px; font-size: 15px; opacity: .9; }
+.face--back button { padding: 9px 26px; border: 0; border-radius: 999px; background: var(--caramel); color: var(--choco); font: inherit; font-weight: 800; cursor: pointer; transition: transform .2s; }
+.face--back button:hover { transform: scale(1.08); }
+
+/* Steaming coffee strip */
+.coffee { margin-top: 40px; display: flex; align-items: center; justify-content: center; gap: 36px; flex-wrap: wrap; padding: 36px 20px; background: var(--choco); color: #fff; }
+.cup { position: relative; width: 110px; height: 120px; }
+.cup__body { position: absolute; bottom: 0; inset-inline: 10px 16px; height: 72px; border-radius: 6px 6px 34px 34px; background: var(--cream); }
+.cup__handle { position: absolute; bottom: 20px; inset-inline-end: -2px; width: 26px; height: 36px; border: 7px solid var(--cream); border-inline-start: 0; border-radius: 0 20px 20px 0; }
+.steam { position: absolute; bottom: 74px; width: 8px; height: 40px; border-radius: 8px; background: rgba(255, 255, 255, .6); filter: blur(3px); opacity: 0; animation: rise 3s ease-in infinite; }
+.steam:nth-child(1) { inset-inline-start: 30px; }
+.steam:nth-child(2) { inset-inline-start: 50px; animation-delay: -1s; }
+.steam:nth-child(3) { inset-inline-start: 70px; animation-delay: -2s; }
+@keyframes rise { 0% { transform: translateY(10px) scaleX(1); opacity: 0; } 30% { opacity: .8; } 100% { transform: translateY(-50px) scaleX(2.500); opacity: 0; } }
+.coffee h2 { font-size: 34px; color: var(--pink); }
+.coffee p { margin: 0; opacity: .85; }
+
+.foot { padding-block: 26px; text-align: center; font-size: 14px; }
+
+@media (max-width: 800px) {
+  .head nav { display: none; }
+  .hero__row { grid-template-columns: 1fr; text-align: center; }
+  .hero p { margin-inline: auto; }
+  .cake { height: 260px; order: -1; }
+}
+@media (hover: none) { .flip { height: auto; } .flip__in { transform: none !important; display: grid; gap: 10px; } .face { position: static; backface-visibility: visible; transform: none; } .face--back { border-radius: 26px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

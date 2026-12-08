@@ -1,0 +1,90 @@
+/* ==========================================================
+   قالب «نجمة» - مجوهرات وإكسسوارات (concept template)
+   الحركات: نجوم تلمع، نص متدرج يلمع، حلقة تدور، ميلان 3D، شعاع ضوء
+   ========================================================== */
+:root {
+  --ink: #0d0c14;
+  --panel: #171622;
+  --rose: #e8b4a0;
+  --champagne: #f6e3c8;
+  --mist: #a8a3b8;
+  --line: rgba(232, 180, 160, .22);
+  --font-display: 'Reem Kufi', 'Tajawal', sans-serif;
+  --font: 'Tajawal', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: #eee9f2; font-family: var(--font); line-height: 1.8; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+
+/* Header */
+.head { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding-block: 20px; }
+.head__logo { font-family: var(--font-display); font-size: 30px; color: var(--champagne); }
+.head nav { display: flex; gap: 26px; font-size: 15px; color: var(--mist); }
+.head nav a { transition: color .2s; }
+.head nav a:hover { color: var(--rose); }
+
+/* 1) Twinkling star sky */
+.sky { position: relative; overflow: hidden; isolation: isolate; }
+.sky::before, .sky::after { content: ""; position: absolute; inset: 0; z-index: -1; background-repeat: repeat; animation: twinkle 3.500s ease-in-out infinite; }
+.sky::before { background-image: radial-gradient(1.500px 1.500px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 90px 80px, #f6e3c8, transparent), radial-gradient(2px 2px at 160px 20px, #e8b4a0, transparent), radial-gradient(1px 1px at 230px 120px, #fff, transparent); background-size: 260px 160px; }
+.sky::after { background-image: radial-gradient(1px 1px at 50px 100px, #fff, transparent), radial-gradient(2px 2px at 130px 60px, #f6e3c8, transparent), radial-gradient(1.500px 1.500px at 210px 140px, #fff, transparent); background-size: 310px 190px; animation-delay: -1.700s; animation-duration: 4.800s; }
+@keyframes twinkle { 50% { opacity: .25; } }
+
+/* 2) Hero: shimmering gradient text + spinning ring */
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 24px; min-height: 520px; padding-block: 20px 50px; }
+.hero__tag { color: var(--rose); letter-spacing: 3px; font-size: 14px; }
+.hero h1 { font-size: clamp(40px, 6.500vw, 76px); line-height: 1.2; margin: 8px 0 14px; background: linear-gradient(100deg, var(--champagne) 20%, #fff 40%, var(--rose) 60%, var(--champagne) 80%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 5s linear infinite; }
+@keyframes shimmer { to { background-position: -250% 0; } }
+.hero p { margin: 0 0 28px; max-width: 40ch; color: var(--mist); font-size: 18px; }
+.btn { position: relative; display: inline-block; padding: 13px 36px; border-radius: 999px; border: 1px solid var(--rose); color: var(--champagne); overflow: hidden; transition: color .3s, box-shadow .3s; }
+.btn::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; inset-inline-start: -60%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent); transform: skewX(-20deg); animation: sweep 3.500s ease-in-out infinite; }
+.btn:hover { box-shadow: 0 0 26px rgba(232, 180, 160, .45); color: #fff; }
+@keyframes sweep { 60%, 100% { inset-inline-start: 140%; } }
+.ring { position: relative; display: grid; place-items: center; height: 380px; }
+.ring__orbit { position: absolute; width: 330px; height: 330px; border-radius: 50%; border: 1px dashed var(--line); animation: spin 28s linear infinite; }
+.ring__orbit::before { content: ""; position: absolute; top: -6px; left: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 16px 4px rgba(232, 180, 160, .7); }
+.ring__orbit--2 { width: 240px; height: 240px; animation-duration: 18s; animation-direction: reverse; }
+.ring svg { width: 190px; animation: bob 5s ease-in-out infinite; filter: drop-shadow(0 20px 30px rgba(232, 180, 160, .25)); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 50% { transform: translateY(-14px) rotate(4deg); } }
+
+/* 3) Product cards: 3D tilt + light sweep + price reveal */
+.section { padding-block: 40px; }
+.section h2 { font-size: 36px; text-align: center; color: var(--champagne); margin-bottom: 28px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; perspective: 1000px; }
+.gem { position: relative; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 20px; text-align: center; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2, .8, .2, 1), border-color .3s, box-shadow .3s; }
+.gem:hover { transform: rotateY(-8deg) rotateX(5deg) translateY(-8px); border-color: var(--rose); box-shadow: 0 24px 40px rgba(0, 0, 0, .5), 0 0 30px rgba(232, 180, 160, .15); }
+.gem::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 35%; inset-inline-start: -60%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .18), transparent); transform: skewX(-20deg); transition: inset-inline-start .8s; pointer-events: none; }
+.gem:hover::after { inset-inline-start: 130%; }
+.gem__img { height: 170px; display: grid; place-items: center; }
+.gem__img svg { height: 110px; transition: transform .6s; }
+.gem:hover .gem__img svg { transform: scale(1.15) rotate(10deg); }
+.gem h3 { font-size: 22px; color: var(--champagne); }
+.gem small { color: var(--mist); }
+.gem .price { display: block; margin-top: 8px; color: var(--rose); font-size: 20px; font-weight: 700; }
+.gem button { margin-top: 12px; width: 100%; padding: 9px; border: 1px solid var(--line); border-radius: 12px; background: none; color: var(--champagne); font: inherit; cursor: pointer; opacity: 0; transform: translateY(10px); transition: opacity .3s, transform .3s, background .2s; }
+.gem:hover button, .gem button:focus-visible { opacity: 1; transform: none; }
+.gem button:hover { background: var(--rose); color: var(--ink); }
+@media (hover: none) { .gem button { opacity: 1; transform: none; } }
+
+/* 4) Quote with drawn underline */
+.quote { text-align: center; padding-block: 60px; }
+.quote p { margin: 0 auto; max-width: 28ch; font-family: var(--font-display); font-size: clamp(26px, 4vw, 40px); line-height: 1.5; color: var(--champagne); }
+.quote em { font-style: normal; position: relative; }
+.quote em::after { content: ""; position: absolute; inset-inline: 0; bottom: -4px; height: 3px; border-radius: 3px; background: var(--rose); transform-origin: right; animation: draw 3s ease-in-out infinite alternate; }
+@keyframes draw { from { transform: scaleX(.15); } to { transform: scaleX(1); } }
+
+.foot { border-top: 1px solid var(--line); padding-block: 28px; text-align: center; color: var(--mist); font-size: 14px; }
+
+@media (max-width: 800px) {
+  .head nav { display: none; }
+  .hero { grid-template-columns: 1fr; min-height: 0; text-align: center; }
+  .hero p { margin-inline: auto; }
+  .ring { height: 300px; order: -1; }
+  .ring__orbit { width: 260px; height: 260px; }
+  .ring__orbit--2 { width: 190px; height: 190px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

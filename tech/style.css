@@ -1,0 +1,117 @@
+/* ==========================================================
+   قالب «تِك» - متجر إلكترونيات وأجهزة (concept template)
+   الفكرة: Bento grid في الصفحة الرئيسية، فلاتر جانبية، كروت بمواصفات
+   ========================================================== */
+:root {
+  --paper: #f2f3f5;
+  --card: #ffffff;
+  --ink: #101418;
+  --muted: #667085;
+  --line: #e1e4e8;
+  --hot: #ff5a1f;
+  --hot-soft: #ffe9e0;
+  --steel: #1c2530;
+  --good: #12a150;
+  --r: 20px;
+  --font: 'IBM Plex Sans Arabic', 'Tajawal', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); line-height: 1.7; }
+a { color: inherit; text-decoration: none; }
+ul { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+.wrap { width: min(1240px, 100% - 32px); margin-inline: auto; }
+
+/* Header */
+.top { background: var(--steel); color: #fff; }
+.top__row { display: flex; align-items: center; gap: 22px; padding-block: 14px; }
+.top__logo { font-size: 28px; font-weight: 700; letter-spacing: -1px; }
+.top__logo b { color: var(--hot); }
+.top__search { flex: 1; display: flex; background: #fff; border-radius: 12px; overflow: hidden; }
+.top__search input { flex: 1; min-width: 0; padding: 11px 16px; border: 0; font: inherit; color: var(--ink); }
+.top__search input:focus { outline: none; }
+.top__search button { border: 0; padding-inline: 22px; background: var(--hot); color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .2s; }
+.top__search button:hover { background: #e24a12; }
+.top__links { display: flex; gap: 18px; font-size: 14px; color: #c9d1db; }
+.top__links a:hover { color: #fff; }
+.menu { background: #fff; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.menu ul { display: flex; gap: 26px; white-space: nowrap; padding-block: 11px; font-size: 14px; font-weight: 500; }
+.menu li:first-child a { color: var(--hot); font-weight: 700; }
+.menu a:hover { color: var(--hot); }
+
+/* Bento hero via grid-template-areas */
+.bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-areas: "main main phone watch" "main main audio deal"; grid-auto-rows: 210px; gap: 14px; margin-block: 20px; }
+.tile { position: relative; overflow: hidden; border-radius: var(--r); padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; background: var(--card); transition: transform .3s, box-shadow .3s; isolation: isolate; }
+.tile:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(16, 20, 24, .14); }
+.tile h2, .tile h3 { font-weight: 700; }
+.tile small { color: var(--muted); }
+.tile svg { position: absolute; z-index: -1; transition: transform .5s; }
+.tile:hover svg { transform: scale(1.08) rotate(-3deg); }
+.tile--main { grid-area: main; background: var(--steel); color: #fff; padding: 36px; }
+.tile--main h2 { font-size: clamp(28px, 4vw, 46px); line-height: 1.25; max-width: 11ch; }
+.tile--main small { color: #aeb9c7; font-size: 16px; display: block; margin: 8px 0 18px; }
+.tile--main svg { inset-inline-end: -20px; top: 30px; width: 58%; }
+.tile--phone { grid-area: phone; background: var(--hot-soft); }
+.tile--phone svg { top: 14px; inset-inline-end: 16px; width: 80px; }
+.tile--watch { grid-area: watch; background: #e4ecf7; }
+.tile--watch svg { top: 16px; inset-inline-end: 18px; width: 84px; }
+.tile--audio { grid-area: audio; background: #e8f4ea; }
+.tile--audio svg { top: 22px; inset-inline-end: 18px; width: 90px; }
+.tile--deal { grid-area: deal; background: var(--hot); color: #fff; }
+.tile--deal b { font-size: 44px; line-height: 1; }
+.tile--deal small { color: #ffe3d8; }
+.btn { align-self: flex-start; padding: 10px 26px; border-radius: 12px; background: var(--hot); color: #fff; font-weight: 600; transition: transform .2s, background .2s; }
+.btn:hover { background: #e24a12; transform: translateX(-4px); }
+
+/* Shop area: sidebar + list */
+.shop { display: grid; grid-template-columns: 250px 1fr; gap: 20px; align-items: start; margin-bottom: 40px; }
+.filters { position: sticky; top: 14px; background: var(--card); border-radius: var(--r); padding: 20px; }
+.filters h3 { font-size: 17px; margin-bottom: 12px; }
+.filters details { border-top: 1px solid var(--line); padding-block: 10px; }
+.filters summary { cursor: pointer; font-weight: 600; font-size: 15px; list-style: none; display: flex; justify-content: space-between; }
+.filters summary::after { content: "+"; color: var(--hot); font-size: 20px; line-height: 1; }
+.filters details[open] summary::after { content: "−"; }
+.filters label { display: flex; align-items: center; gap: 10px; padding-block: 4px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.filters input[type="checkbox"] { accent-color: var(--hot); width: 16px; height: 16px; }
+.filters input[type="range"] { width: 100%; accent-color: var(--hot); margin-top: 8px; }
+.list__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+.list__head h2 { font-size: 24px; }
+.list__head select { padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: inherit; }
+.rows { display: grid; gap: 14px; }
+
+/* Product row card with spec chips */
+.prod { display: grid; grid-template-columns: 170px 1fr auto; gap: 20px; align-items: center; padding: 16px; background: var(--card); border-radius: var(--r); border: 2px solid transparent; transition: border-color .25s, box-shadow .25s; }
+.prod:hover { border-color: var(--hot); box-shadow: 0 10px 26px rgba(255, 90, 31, .12); }
+.prod__img { height: 150px; border-radius: 14px; background: var(--bg); display: grid; place-items: center; position: relative; }
+.prod__img svg { width: 52%; transition: transform .4s; }
+.prod:hover .prod__img svg { transform: scale(1.1); }
+.prod__flag { position: absolute; top: 8px; inset-inline-start: 8px; padding: 0 10px; border-radius: 6px; background: var(--hot); color: #fff; font-size: 12px; font-weight: 700; }
+.prod h3 { font-size: 19px; }
+.rate { font-size: 13px; color: var(--muted); }
+.rate b { color: #f5a524; }
+.specs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.specs li { padding: 2px 10px; border-radius: 8px; background: var(--paper); font-size: 13px; color: #3b4654; }
+.stock { font-size: 13px; color: var(--good); font-weight: 600; }
+.stock::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 6px; border-radius: 50%; background: currentColor; }
+.buy { text-align: center; min-width: 150px; }
+.buy s { display: block; color: var(--muted); font-size: 14px; }
+.buy strong { display: block; font-size: 26px; line-height: 1.2; }
+.buy small { color: var(--muted); }
+.buy button { width: 100%; margin-top: 10px; padding: 10px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .2s; }
+.buy button:hover { background: var(--hot); }
+
+.foot { background: var(--steel); color: #aeb9c7; padding-block: 30px; text-align: center; font-size: 14px; }
+.foot b { display: block; color: #fff; font-size: 24px; }
+
+@media (max-width: 960px) {
+  .top__links { display: none; }
+  .bento { grid-template-columns: 1fr 1fr; grid-template-areas: "main main" "phone watch" "audio deal"; grid-auto-rows: 190px; }
+  .tile--main { min-height: 260px; }
+  .shop { grid-template-columns: 1fr; }
+  .filters { position: static; }
+  .prod { grid-template-columns: 120px 1fr; }
+  .buy { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: start; }
+  .buy button { width: auto; margin: 0; padding-inline: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

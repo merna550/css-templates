@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قوالب CSS لمتاجر إلكترونية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#16202e;--mute:#5d6878;--accent:#0f766e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;line-height:1.7}
+header{max-width:1000px;margin:0 auto;padding:40px 16px 8px}
+h1{margin:0;font-size:clamp(28px,5vw,42px);font-weight:800}
+header p{margin:8px 0 0;color:var(--mute);max-width:60ch}
+.grid{max-width:1000px;margin:20px auto 48px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+a.t{display:block;background:var(--card);border-radius:16px;padding:20px;text-decoration:none;color:inherit;border:2px solid transparent;transition:transform .25s,border-color .25s,box-shadow .25s}
+a.t:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 26px rgba(0,0,0,.1)}
+a.t b{display:block;font-size:20px}
+a.t span{color:var(--mute);font-size:15px}
+a.t em{display:block;margin-top:10px;font-style:normal;color:var(--accent);font-weight:700;font-size:14px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><h1>قوالب CSS لمتاجر إلكترونية</h1><p>سبعة قوالب تصميم بأفكار وحركات مختلفة، مكتوبة بـ HTML و CSS فقط.</p></header>
+<main class="grid">
+<a class="t" href="lamsa/"><b>لمسة</b><span>أزياء وهدايا: تصميم متكامل للصفحة الرئيسية</span><em>عرض القالب ←</em></a>
+<a class="t" href="abeer/"><b>عبير</b><span>عطور فاخرة: داكن وذهبي، صف منتجات أفقي</span><em>عرض القالب ←</em></a>
+<a class="t" href="khadra/"><b>خضرة</b><span>منتجات عضوية: شرائح تصنيفات وعدّاد كمية</span><em>عرض القالب ←</em></a>
+<a class="t" href="tech/"><b>تِك</b><span>إلكترونيات: شبكة Bento وفلاتر جانبية</span><em>عرض القالب ←</em></a>
+<a class="t" href="njma/"><b>نجمة</b><span>مجوهرات: نجوم تلمع وكروت 3D</span><em>عرض القالب ←</em></a>
+<a class="t" href="hala/"><b>حلا</b><span>حلويات: رشّات، كروت تنقلب، بخار قهوة</span><em>عرض القالب ←</em></a>
+<a class="t" href="loaba/"><b>لُعبة</b><span>ألعاب أطفال: حركات مطاطية مرحة</span><em>عرض القالب ←</em></a>
+</main>
+</body>
+</html>

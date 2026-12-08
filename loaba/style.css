@@ -1,0 +1,101 @@
+/* ==========================================================
+   قالب «لُعبة» - ألعاب وهدايا أطفال (concept template)
+   الحركات: خلفية متدرجة تتحرك، أزرار مطاطية، ظهور مع التمرير،
+            شخصيات تقفز، ملصق يدور، شريط ألوان متحرك
+   ========================================================== */
+:root {
+  --sun: #ffd23f;
+  --coral: #ff6b6b;
+  --mint: #3ddbb4;
+  --sky: #5bc0ff;
+  --ink: #263159;
+  --paper: #fffdf6;
+  --font-display: 'Changa', 'Tajawal', sans-serif;
+  --font: 'Tajawal', system-ui, sans-serif;
+  --bouncy: cubic-bezier(.34, 1.9, .5, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); line-height: 1.7; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 800; text-wrap: balance; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+.wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
+
+/* Moving rainbow ribbon on top */
+.ribbon { height: 10px; background: repeating-linear-gradient(90deg, var(--coral) 0 40px, var(--sun) 40px 80px, var(--mint) 80px 120px, var(--sky) 120px 160px); background-size: 160px 100%; animation: ribbon 3s linear infinite; }
+@keyframes ribbon { to { background-position: -160px 0; } }
+
+.head { display: flex; align-items: center; justify-content: space-between; padding-block: 16px; }
+.head__logo { font-family: var(--font-display); font-size: 34px; font-weight: 800; display: flex; gap: 2px; }
+.head__logo span { display: inline-block; animation: hop 2.400s var(--bouncy) infinite; animation-delay: calc(var(--i) * .12s); }
+.head__logo span:nth-child(1) { color: var(--coral); } .head__logo span:nth-child(2) { color: var(--sun); } .head__logo span:nth-child(3) { color: var(--mint); } .head__logo span:nth-child(4) { color: var(--sky); } .head__logo span:nth-child(5) { color: var(--coral); }
+@keyframes hop { 0%, 55%, 100% { transform: translateY(0); } 25% { transform: translateY(-12px); } }
+.head nav { display: flex; gap: 10px; }
+.pill { padding: 8px 20px; border-radius: 999px; font-weight: 700; background: #fff; border: 3px solid var(--ink); transition: transform .35s var(--bouncy), background .2s; }
+.pill:hover { transform: translateY(-4px) rotate(-3deg); background: var(--sun); }
+
+/* Hero: animated aurora background */
+.hero { position: relative; overflow: hidden; isolation: isolate; border-radius: 36px; margin-top: 8px; background: linear-gradient(120deg, #ffe9a8, #ffc2c2, #b6f0e0, #bfe4ff, #ffe9a8); background-size: 300% 300%; animation: aurora 12s ease-in-out infinite; }
+@keyframes aurora { 50% { background-position: 100% 50%; } }
+.hero__row { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 20px; padding: 56px 48px; }
+.hero h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.2; }
+.hero h1 mark { background: none; color: var(--coral); display: inline-block; animation: jelly 2.600s ease-in-out infinite; }
+@keyframes jelly { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(1.12, .88); } 50% { transform: scale(.92, 1.08); } 70% { transform: scale(1.04, .96); } }
+.hero p { margin: 10px 0 26px; font-size: 19px; max-width: 36ch; }
+
+/* Jelly button */
+.btn { display: inline-block; padding: 14px 40px; border: 4px solid var(--ink); border-radius: 18px; background: var(--sun); color: var(--ink); font: 800 19px var(--font); box-shadow: 0 7px 0 var(--ink); cursor: pointer; transition: transform .3s var(--bouncy), box-shadow .3s; }
+.btn:hover { transform: translateY(-4px) scale(1.05, .97); box-shadow: 0 11px 0 var(--ink); }
+.btn:active { transform: translateY(6px) scale(.97, 1.03); box-shadow: 0 1px 0 var(--ink); }
+
+/* Bouncing toy characters */
+.toys { position: relative; height: 300px; }
+.toy { position: absolute; display: grid; place-items: center; border: 4px solid var(--ink); animation: boing var(--t, 2.200s) var(--bouncy) infinite; animation-delay: var(--w, 0s); }
+.toy::before, .toy::after { content: ""; position: absolute; top: 34%; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); }
+.toy::before { inset-inline-start: 28%; } .toy::after { inset-inline-end: 28%; }
+.toy i { position: absolute; bottom: 24%; width: 26px; height: 12px; border-bottom: 4px solid var(--ink); border-radius: 0 0 20px 20px; }
+.toy--1 { width: 130px; height: 130px; border-radius: 50%; background: var(--coral); inset-inline-start: 6%; bottom: 20px; }
+.toy--2 { width: 110px; height: 150px; border-radius: 30px; background: var(--mint); inset-inline-start: 38%; bottom: 6px; --w: -.7s; --t: 2.600s; }
+.toy--3 { width: 100px; height: 100px; border-radius: 24px 24px 50% 50%; background: var(--sky); inset-inline-start: 68%; bottom: 40px; --w: -1.300s; }
+@keyframes boing { 0%, 100% { transform: translateY(0) scale(1, 1); } 12% { transform: translateY(0) scale(1.12, .86); } 40% { transform: translateY(-46px) scale(.94, 1.08); } 70% { transform: translateY(0) scale(1.06, .94); } }
+.sticker { position: absolute; top: 18px; inset-inline-end: 22px; width: 100px; height: 100px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: var(--coral); color: #fff; border: 4px solid var(--ink); font-family: var(--font-display); font-size: 17px; line-height: 1.2; animation: wiggle 3s ease-in-out infinite; }
+@keyframes wiggle { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg) scale(1.08); } }
+
+/* Product cards: reveal on scroll + wiggle on hover */
+.section { padding-block: 56px 10px; }
+.section h2 { font-size: 40px; text-align: center; margin-bottom: 26px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+.card { background: #fff; border: 4px solid var(--ink); border-radius: 26px; padding: 18px; text-align: center; box-shadow: 0 8px 0 var(--ink); transition: transform .4s var(--bouncy), box-shadow .3s; }
+.card:hover { transform: translateY(-8px) rotate(-1.500deg); box-shadow: 0 16px 0 var(--ink); }
+.card__img { height: 150px; border-radius: 18px; background: var(--bg); display: grid; place-items: center; margin-bottom: 12px; }
+.card__img svg { width: 96px; transition: transform .5s var(--bouncy); }
+.card:hover .card__img svg { animation: spinpop .7s var(--bouncy); }
+@keyframes spinpop { 50% { transform: scale(1.3) rotate(-12deg); } }
+.card h3 { font-size: 22px; }
+.card small { opacity: .7; }
+.card .price { display: block; margin: 6px 0 12px; font-size: 22px; font-weight: 800; color: var(--coral); }
+.card .btn { padding: 8px 24px; font-size: 16px; border-width: 3px; box-shadow: 0 5px 0 var(--ink); }
+/* Scroll-driven reveal (progressive: stays visible where unsupported) */
+@supports (animation-timeline: view()) {
+  .reveal { animation: pop linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  @keyframes pop { from { opacity: 0; transform: translateY(50px) scale(.85) rotate(-3deg); } to { opacity: 1; transform: none; } }
+}
+
+/* Age picker band */
+.ages { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 56px; padding: 32px 16px; background: var(--ink); border-radius: 36px; }
+.ages h2 { width: 100%; text-align: center; color: #fff; font-size: 30px; }
+.age { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 20px; line-height: 1.1; background: var(--c); color: var(--ink); border: 4px solid #fff; transition: transform .4s var(--bouncy); }
+.age small { display: block; font-size: 12px; font-family: var(--font); font-weight: 700; }
+.age:hover { transform: scale(1.18) rotate(8deg); }
+
+.foot { padding-block: 28px; text-align: center; font-size: 14px; }
+
+@media (max-width: 800px) {
+  .head nav { display: none; }
+  .hero__row { grid-template-columns: 1fr; padding: 36px 22px; text-align: center; }
+  .hero p { margin-inline: auto; }
+  .toys { height: 230px; }
+  .toy--1 { width: 100px; height: 100px; } .toy--2 { width: 86px; height: 120px; } .toy--3 { width: 80px; height: 80px; }
+  .sticker { width: 80px; height: 80px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1 !important; transform: none !important; } }

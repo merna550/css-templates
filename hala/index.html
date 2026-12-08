@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قالب حلا للحلويات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="hero">
+  <div class="sprinkles" aria-hidden="true">
+    <i style="--x:6%;--c:#e0476f;--d:7s;--w:0s;--r:20deg"></i><i style="--x:16%;--c:#fff;--d:9s;--w:-3s;--r:-30deg"></i><i style="--x:27%;--c:#e9a15a;--d:8s;--w:-5s;--r:50deg"></i><i style="--x:38%;--c:#4aa88a;--d:10s;--w:-1s;--r:-10deg"></i><i style="--x:49%;--c:#e0476f;--d:7.500s;--w:-6s;--r:70deg"></i><i style="--x:60%;--c:#fff;--d:9.500s;--w:-2s;--r:-60deg"></i><i style="--x:71%;--c:#e9a15a;--d:8.500s;--w:-4s;--r:15deg"></i><i style="--x:82%;--c:#4aa88a;--d:7s;--w:-7s;--r:-45deg"></i><i style="--x:93%;--c:#e0476f;--d:10s;--w:-8s;--r:35deg"></i>
+  </div>
+  <div class="wrap">
+    <header class="head"><a class="head__logo" href="#">حلا</a><nav aria-label="القائمة"><a href="#">كيك</a><a href="#">كوكيز</a><a href="#">قهوة</a><a href="#">هدايا</a></nav><a href="#" style="font-weight:800">السلة (٢)</a></header>
+    <div class="hero__row">
+      <div>
+        <h1>حلاوتك عندنا <b>طازجة</b> كل يوم</h1>
+        <p>كيك وكوكيز وحلويات شرقية تتحضّر الصبح وتوصلك وهي لسه دافية.</p>
+        <a class="btn" href="#menu">اطلب حلاك</a>
+      </div>
+      <div class="cake" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><ellipse cx="100" cy="178" rx="84" ry="12" fill="rgba(74,44,42,.15)"/><rect x="28" y="108" width="144" height="66" rx="14" fill="#e9a15a"/><rect x="28" y="108" width="144" height="18" rx="9" fill="#4a2c2a"/><path d="M28 118c10 14 16 14 26 0s16 14 26 0 16 14 26 0 16 14 26 0 16 14 26 0" fill="#4a2c2a"/><rect x="48" y="66" width="104" height="48" rx="12" fill="#fff6ec"/><path d="M48 80c8 12 14 12 22 0s14 12 22 0 14 12 22 0 14 12 22 0 8 6 14 4" fill="#ffc9d6"/><g class="cherry"><circle cx="100" cy="52" r="14" fill="#e0476f"/><path d="M100 40c2-12 10-16 18-14" stroke="#4a2c2a" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>
+      </div>
+    </div>
+  </div>
+  <div class="wave" aria-hidden="true"><svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 35c100-35 200-35 300 0s200 35 300 0 200-35 300 0 200 35 300 0V70H0z" fill="#fff6ec"/></svg></div>
+</section>
+
+<main class="wrap">
+  <section class="section" id="menu">
+    <h2>الأكثر طلباً</h2>
+    <p>مرّر المؤشر على أي بطاقة لتعرف مكوناتها</p>
+    <div class="grid">
+      <article class="flip" tabindex="0"><div class="flip__in">
+        <div class="face face--front" style="--bg:#ffe0e8"><svg viewBox="0 0 100 100"><path d="M14 52h72l-8 36H22z" fill="#e0476f"/><path d="M14 52c4-26 68-26 72 0z" fill="#ffc9d6"/><circle cx="50" cy="22" r="8" fill="#e0476f"/></svg><h3>كب كيك فراولة</h3><span class="price">١٢ ر.س</span></div>
+        <div class="face face--back"><h3>المكونات</h3><ul><li>دقيق، زبدة، بيض</li><li>كريمة فراولة طبيعية</li><li>بدون ألوان صناعية</li></ul><button>أضف للسلة</button></div></div></article>
+      <article class="flip" tabindex="0"><div class="flip__in">
+        <div class="face face--front" style="--bg:#ffefd6"><svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="38" fill="#e9a15a"/><circle cx="36" cy="42" r="6" fill="#4a2c2a"/><circle cx="62" cy="36" r="5" fill="#4a2c2a"/><circle cx="58" cy="64" r="7" fill="#4a2c2a"/><circle cx="34" cy="66" r="4" fill="#4a2c2a"/></svg><h3>كوكيز شوكولاتة</h3><span class="price">٨ ر.س</span></div>
+        <div class="face face--back"><h3>المكونات</h3><ul><li>شوكولاتة بلجيكية ٧٠٪</li><li>سكر بني وزبدة</li><li>خبز طازج كل ساعتين</li></ul><button>أضف للسلة</button></div></div></article>
+      <article class="flip" tabindex="0"><div class="flip__in">
+        <div class="face face--front" style="--bg:#dff3e9"><svg viewBox="0 0 100 100"><path d="M10 40l40-24 40 24-40 44z" fill="#4aa88a"/><path d="M10 40l40 14 40-14" stroke="#dff3e9" stroke-width="3" fill="none"/><circle cx="50" cy="52" r="6" fill="#ffc9d6"/></svg><h3>بقلاوة بالفستق</h3><span class="price">٣٥ ر.س</span></div>
+        <div class="face face--back"><h3>المكونات</h3><ul><li>فستق حلبي</li><li>عجينة رقيقة بالسمن</li><li>قطر خفيف الحلاوة</li></ul><button>أضف للسلة</button></div></div></article>
+    </div>
+  </section>
+</main>
+
+<section class="coffee">
+  <div class="cup" aria-hidden="true"><i class="steam"></i><i class="steam"></i><i class="steam"></i><div class="cup__body"></div><div class="cup__handle"></div></div>
+  <div><h2>قهوة تكمّل الحلا</h2><p>قهوة مختصة محمصة طازجة، اطلبها مع أي طلب بخصم ١٠٪.</p></div>
+</section>
+
+<footer class="foot">حلا · نفتح يومياً من ٨ صباحاً حتى ١٢ مساءً · جميع الحقوق محفوظة ٢٠٢٦</footer>
+
+</body>
+</html>
