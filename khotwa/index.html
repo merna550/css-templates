@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطوة | متجر أحذية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero__text">
+      <span class="kicker">تشكيلة شتاء ٢٠٢٦</span>
+      <h1>كل خطوة <span>بثقة وراحة</span></h1>
+      <p>أحذية بنعل مريح وخامات متينة، لكل مناسبة ولكل يوم.</p>
+      <a class="btn" href="shop.html">تسوّقي التشكيلة <span aria-hidden="true">←</span></a>
+    </div>
+    <div class="stage" id="stage">
+      <span class="stage__hint">اسحبي لتدوير الحذاء ↔</span>
+      <div class="stage__colors" id="stage-colors" role="group" aria-label="لون الحذاء">
+        <button class="on" data-hex="#e5705f" style="--s:#e5705f" aria-label="مرجاني" aria-pressed="true"></button>
+        <button data-hex="#3b4a63" style="--s:#3b4a63" aria-label="كحلي" aria-pressed="false"></button>
+        <button data-hex="#7a9a78" style="--s:#7a9a78" aria-label="أخضر" aria-pressed="false"></button>
+        <button data-hex="#9a9da3" style="--s:#9a9da3" aria-label="رمادي" aria-pressed="false"></button>
+        <button data-hex="#2b2b30" style="--s:#2b2b30" aria-label="أسود" aria-pressed="false"></button>
+      </div>
+      <div class="stamp" aria-hidden="true">جديد<br>٢٠٢٦</div>
+    </div>
+  </section>
+
+  <nav class="tabs" aria-label="التصنيفات">
+    <a class="tab on" href="shop.html">الكل</a><a class="tab" href="shop.html?cat=sneaker">رياضي</a><a class="tab" href="shop.html?cat=heel">كعب</a><a class="tab" href="shop.html?cat=boot">بوت</a><a class="tab" href="shop.html?cat=formal">كلاسيك</a><a class="tab" href="shop.html?cat=sandal">صنادل</a>
+  </nav>
+
+  <div class="sec-title"><h2>الأكثر طلباً</h2><a href="shop.html">عرض الكل</a></div>
+  <div class="products" id="featured"></div>
+
+  <section class="look" aria-label="اختاري حسب المناسبة">
+    <a href="shop.html?cat=sneaker"><img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=900&q=75" alt="" onerror="this.remove()"><svg viewBox="0 0 120 80" fill="#fff" aria-hidden="true"><path d="M10 48C10 40 16 34 24 34L40 30C46 22 54 22 60 30C66 38 80 40 96 46C108 50 112 54 112 60L112 64L10 64Z"/></svg><span>للمشي والرياضة</span></a>
+    <a href="shop.html?cat=heel"><img src="https://images.unsplash.com/photo-1551489186-ccb95a1ea6a3?auto=format&fit=crop&w=900&q=75" alt="" onerror="this.remove()"><svg viewBox="0 0 120 80" fill="#fff" aria-hidden="true"><path d="M12 20L30 20C32 38 46 46 74 48C96 49 112 52 112 58C112 62 106 62 100 62L60 62C46 62 34 58 28 50L26 72L18 72L18 30Z"/></svg><span>سهرات ومناسبات</span></a>
+    <a href="shop.html?cat=boot"><img src="https://images.unsplash.com/photo-1760817074821-329c6a9e78d9?auto=format&fit=crop&w=900&q=75" alt="" onerror="this.remove()"><span>بوت الشتاء</span></a>
+    <a href="shop.html?for=kids"><img src="https://images.unsplash.com/photo-1742390671609-9811019fe538?auto=format&fit=crop&w=900&q=75" alt="" onerror="this.remove()"><span>الأطفال</span></a>
+  </section>
+
+  <section class="promo">
+    <div><h2>خصم ١٥٪ على أول طلب</h2><p>سجّلي بريدك وخدي الكود فوراً.</p></div>
+    <div><strong>اشتركي في نشرتنا</strong><form id="news"><input type="email" required placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني"><button>اشتراك ←</button></form></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="app.js"></script>
+<script src="stage.js"></script>
+</body>
+</html>
