@@ -110,7 +110,7 @@
         el.innerHTML =
           '<div class="pd__img" style="--bg:' + p.tint + '">' + (p.tag ? '<span class="tag' + (p.old ? ' tag--red' : '') + '">' + p.tag + '</span>' : '') + photo(p) + '</div>' +
           '<div class="pd__info"><p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="shop.html?for=' + p.for + '">' + FOR[p.for] + '</a> / <a href="shop.html?cat=' + p.cat + '">' + CATS[p.cat] + '</a></p>' +
-          '<h1>' + p.name + '</h1><p class="price price--big">' + money(p.price) + (p.old ? '<s>' + ar(p.old) + '</s>' : '') + '</p><p class="desc">' + DESC[p.cat] + '</p>' +
+          '<h1>' + p.name + '</h1>' + (window.Reviews ? Reviews.badge(p) : '') + '<p class="price price--big">' + money(p.price) + (p.old ? '<s>' + ar(p.old) + '</s>' : '') + '</p><p class="desc">' + DESC[p.cat] + '</p>' +
           '<div class="opt"><b>اللون: ' + c.name + '</b><div class="opt__row">' + p.colors.map(function (x, i) { return '<button class="sw2' + (i === st.color ? ' on' : '') + '" data-c="' + i + '" style="--s:' + x.hex + '" aria-label="' + x.name + '" aria-pressed="' + (i === st.color) + '"></button>'; }).join('') + '</div></div>' +
           '<div class="opt"><b>المقاس (EU)</b><div class="opt__row">' + sizes.map(function (s) { return '<button class="sz2' + (s === st.size ? ' on' : '') + '" data-s="' + s + '" aria-pressed="' + (s === st.size) + '">' + ar(s) + '</button>'; }).join('') + '</div></div>' +
           '<div class="buyrow"><div class="qty2"><button data-q="-1" aria-label="نقص">−</button><output>' + ar(st.qty) + '</output><button data-q="1" aria-label="زيادة">+</button></div><button class="btn btn--buy" id="add">أضيفي للسلة</button></div></div>';
@@ -129,6 +129,7 @@
         draw();
       });
       draw();
+      if (window.Reviews) Reviews.mount(document.getElementById('reviews'), p);
       document.getElementById('related').innerHTML = P.filter(function (x) { return x.cat === p.cat && x.id !== p.id; }).concat(P.filter(function (x) { return x.cat !== p.cat; })).slice(0, 4).map(card).join('');
     },
     cart: function () {

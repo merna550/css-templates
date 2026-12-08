@@ -214,3 +214,40 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; text
 @keyframes spin { to { transform: rotate(360deg); } }
 .stage.is-ready .stage__loader { opacity: 0; }
 .stage__hint { transition: opacity .4s; } .stage.is-loading .stage__hint { opacity: 0; }
+
+/* ---------- آراء العملاء (وحدة reviews.js) ---------- */
+.stars { --v: 100%; display: inline-block; font-size: 18px; line-height: 1; letter-spacing: 2px; background: linear-gradient(270deg, #f2b54a var(--v), #e4ddd3 var(--v)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stars::before { content: "★★★★★"; }
+.stars--sm { font-size: 15px; }
+.rate { display: inline-flex; align-items: center; gap: 8px; margin: 2px 0 4px; font-size: 14px; color: var(--mute); }
+.rate b { color: var(--ink); }
+.rate:hover span { text-decoration: underline; }
+.reviews { margin-block: 20px 40px; padding: 30px; background: var(--card); border-radius: 34px; box-shadow: var(--shadow); scroll-margin-top: 20px; }
+.rvt { margin: 0 0 18px; font-size: 26px; font-weight: 800; }
+.rvs { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.rvs__sum { display: grid; justify-items: center; gap: 4px; }
+.rvs__num { font-family: var(--font-display); font-size: 54px; line-height: 1; }
+.rvs__sum span:last-child { color: var(--mute); font-size: 14px; }
+.rvs__bars { display: grid; gap: 7px; max-width: 420px; }
+.bar { display: grid; grid-template-columns: 16px 1fr 24px; gap: 10px; align-items: center; font-size: 13px; color: var(--mute); }
+.bar i { height: 8px; border-radius: 99px; background: linear-gradient(90deg, #f2b54a var(--w), var(--line) var(--w)); }
+.bar em { font-style: normal; }
+.rvlist { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+.rv { display: flex; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.rv__av { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--blush); color: var(--accent-d); font-weight: 800; }
+.rv__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 3px; }
+.rv__top small { color: #5c8a5a; font-size: 12px; }
+.rv__top time { margin-inline-start: auto; color: var(--mute); font-size: 12px; }
+.rv p { margin: 6px 0 0; color: #4a4843; }
+.rvform { display: grid; gap: 12px; max-width: 520px; margin-top: 26px; }
+.rvform h3 { margin: 0; font-size: 20px; }
+.rvform input, .rvform textarea { width: 100%; padding: 13px 16px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg); font: inherit; color: var(--ink); }
+.rvform input:focus, .rvform textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rvform .btn { justify-self: start; }
+.rvform__err { margin: 0; color: var(--accent-d); font-size: 14px; }
+.pick { display: flex; align-items: center; gap: 2px; }
+.pick button { border: 0; background: none; padding: 0 2px; font-size: 30px; line-height: 1; color: #e4ddd3; cursor: pointer; transition: transform .2s var(--ease), color .2s; }
+.pick button:hover { transform: scale(1.18); }
+.pick button.on { color: #f2b54a; }
+.pick__lbl { margin-inline-start: 10px; color: var(--mute); font-size: 14px; }
+@media (max-width: 760px) { .reviews { padding: 20px; border-radius: 26px; } .rvs { grid-template-columns: 1fr; gap: 18px; } .rvlist { grid-template-columns: 1fr; } }
