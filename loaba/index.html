@@ -8,22 +8,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Changa:wght@600;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../_kit/kit.css">
 </head>
-<body>
+<body data-page="home">
 
 <div class="ribbon" aria-hidden="true"></div>
 <div class="wrap">
-  <header class="head">
-    <a class="head__logo" href="#" aria-label="لعبة"><span style="--i:0">ل</span><span style="--i:1">ع</span><span style="--i:2">ب</span><span style="--i:3">ـ</span><span style="--i:4">ة</span></a>
-    <nav aria-label="القائمة"><a class="pill" href="#">ألعاب</a><a class="pill" href="#">هدايا</a><a class="pill" href="#">ألغاز</a><a class="pill" href="#">السلة (١)</a></nav>
-  </header>
+  <div data-kit-head></div>
 
   <section class="hero">
     <div class="hero__row">
       <div>
         <h1>كل يوم <mark>لعب</mark> وفرحة جديدة</h1>
         <p>ألعاب آمنة وتعليمية تنمّي خيال طفلك، وتوصل لحد باب البيت.</p>
-        <a class="btn" href="#toys">يلا نلعب</a>
+        <a class="btn" href="list.html">يلا نلعب</a>
       </div>
       <div class="toys" aria-hidden="true">
         <div class="toy toy--1"><i></i></div><div class="toy toy--2"><i></i></div><div class="toy toy--3"><i></i></div>
@@ -34,24 +32,21 @@
 
   <section class="section" id="toys">
     <h2>ألعاب هتحبها</h2>
-    <div class="grid">
-      <article class="card reveal"><div class="card__img" style="--bg:#ffe4e4"><svg viewBox="0 0 100 100"><rect x="14" y="40" width="72" height="46" rx="8" fill="#ff6b6b"/><rect x="14" y="40" width="72" height="14" fill="#263159"/><rect x="26" y="20" width="22" height="22" rx="4" fill="#ffd23f"/><rect x="52" y="14" width="22" height="28" rx="4" fill="#5bc0ff"/></svg></div><h3>مكعبات البناء</h3><small>٣+ سنوات · ١٠٠ قطعة</small><span class="price">٨٥ ر.س</span><button class="btn">أضف للسلة</button></article>
-      <article class="card reveal"><div class="card__img" style="--bg:#d9f7ef"><svg viewBox="0 0 100 100"><circle cx="50" cy="34" r="22" fill="#3ddbb4"/><circle cx="42" cy="30" r="3" fill="#263159"/><circle cx="58" cy="30" r="3" fill="#263159"/><path d="M40 42q10 8 20 0" stroke="#263159" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="30" y="56" width="40" height="32" rx="14" fill="#3ddbb4"/></svg></div><h3>دبدوب القطن</h3><small>١+ سنة · قابل للغسل</small><span class="price"> ٦٠ ر.س</span><button class="btn">أضف للسلة</button></article>
-      <article class="card reveal"><div class="card__img" style="--bg:#fff3c4"><svg viewBox="0 0 100 100"><path d="M14 70h72l-6-26H34z" fill="#ffd23f"/><circle cx="32" cy="76" r="10" fill="#263159"/><circle cx="68" cy="76" r="10" fill="#263159"/><rect x="48" y="30" width="26" height="16" rx="3" fill="#ff6b6b"/></svg></div><h3>سيارة سباق</h3><small>٤+ سنوات · بالريموت</small><span class="price">١٢٠ ر.س</span><button class="btn">أضف للسلة</button></article>
-      <article class="card reveal"><div class="card__img" style="--bg:#dff1ff"><svg viewBox="0 0 100 100"><path d="M10 50h28V32h24v18h28v24H62v18H38V74H10z" fill="#5bc0ff"/><circle cx="50" cy="60" r="6" fill="#fff"/></svg></div><h3>لغز الأشكال</h3><small>٥+ سنوات · ٦٠ قطعة</small><span class="price">٤٥ ر.س</span><button class="btn">أضف للسلة</button></article>
-    </div>
+    <div class="grid" data-kit-grid data-limit="4"></div>
   </section>
 
   <section class="ages" aria-label="اختر حسب العمر">
     <h2>اختار حسب عمر طفلك</h2>
-    <a class="age" href="#" style="--c:#ffd23f">٠-٢<small>سنة</small></a>
-    <a class="age" href="#" style="--c:#ff6b6b">٣-٥<small>سنوات</small></a>
-    <a class="age" href="#" style="--c:#3ddbb4">٦-٨<small>سنوات</small></a>
-    <a class="age" href="#" style="--c:#5bc0ff">٩+<small>سنوات</small></a>
+    <a class="age" href="list.html?cat=toddler" style="--c:#ffd23f">٠-٢<small>سنة</small></a>
+    <a class="age" href="list.html?cat=pre" style="--c:#ff6b6b">٣-٥<small>سنوات</small></a>
+    <a class="age" href="list.html?cat=mid" style="--c:#3ddbb4">٦-٨<small>سنوات</small></a>
+    <a class="age" href="list.html?cat=big" style="--c:#5bc0ff">٩+<small>سنوات</small></a>
   </section>
 </div>
 
-<footer class="foot">لُعبة · شحن سريع وضمان استبدال ١٤ يوم · جميع الحقوق محفوظة ٢٠٢٦</footer>
+<div data-kit-foot></div>
 
+<script src="../_kit/kit.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

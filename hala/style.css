@@ -97,3 +97,13 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 400; text
 }
 @media (hover: none) { .flip { height: auto; } .flip__in { transform: none !important; display: grid; gap: 10px; } .face { position: static; backface-visibility: visible; transform: none; } .face--back { border-radius: 26px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.more { margin: 22px 0 0; text-align: center; font-weight: 800; }
+.more a { color: var(--berry); border-bottom: 2px solid currentColor; }
+.coffee .btn { margin-top: 14px; }
+.head__cart { font-weight: 800; }
+.head nav a[aria-current="page"] { color: var(--berry); }
+.face--front { text-decoration: none; color: inherit; }
+.face__more { margin-top: 10px; color: #fff; font-size: 14px; text-decoration: underline; opacity: .85; }
+.foot a { text-decoration: underline; }
+@media (max-width: 760px) { .head { flex-wrap: wrap; gap: 8px 14px; } .head nav { display: flex; order: 3; width: 100%; gap: 16px; overflow-x: auto; font-size: 14px; } }

@@ -8,14 +8,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../_kit/kit.css">
 </head>
-<body>
+<body data-page="home">
 
-<header class="bar">
-  <a class="bar__logo" href="#"><i></i>خضرة</a>
-  <label class="bar__search"><input type="search" placeholder="دوّر على خضار أو فاكهة" aria-label="بحث"></label>
-  <a class="bar__cart" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.500 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.500"/><circle cx="18" cy="20" r="1.500"/></svg><span>السلة</span> ٣</a>
-</header>
+<div data-kit-head></div>
 
 <main class="wrap">
 
@@ -26,7 +23,7 @@
         <span class="hero__tag">طازج من المزرعة</span>
         <h1>خضار وفاكهة عضوية توصلك لباب البيت</h1>
         <p>نقطف طلبك صباح التوصيل نفسه، بدون مبيدات وبدون وسطاء.</p>
-        <a class="btn" href="#items">اطلب دلوقتي</a>
+        <a class="btn" href="list.html">اطلب دلوقتي</a>
       </div>
       <div class="hero__fruit" aria-hidden="true">
         <span><svg viewBox="0 0 60 60"><circle cx="30" cy="34" r="20" fill="#ff6b4a"/><path d="M30 14c0-6 6-8 10-6-2 5-6 7-10 6z" fill="#7fc241"/></svg></span>
@@ -38,22 +35,17 @@
   </section>
 
   <div class="chips" role="tablist" aria-label="التصنيفات">
-    <button class="chip is-on" style="--c:#2f7d32">الكل</button>
-    <button class="chip" style="--c:#ff6b4a">فاكهة</button>
-    <button class="chip" style="--c:#8bc34a">خضار ورقية</button>
-    <button class="chip" style="--c:#ff9f1c">جذور</button>
-    <button class="chip" style="--c:#b14ac9">توت</button>
-    <button class="chip" style="--c:#c9a35b">عسل ومكسرات</button>
-    <button class="chip" style="--c:#4aa3df">ألبان</button>
+    <a class="chip is-on" href="list.html" style="--c:#2f7d32">الكل</a>
+    <a class="chip" href="list.html?cat=fruit" style="--c:#ff6b4a">فاكهة</a>
+    <a class="chip" href="list.html?cat=leafy" style="--c:#8bc34a">خضار ورقية</a>
+    <a class="chip" href="list.html?cat=root" style="--c:#ff9f1c">جذور</a>
+    <a class="chip" href="list.html?cat=berry" style="--c:#b14ac9">توت</a>
+    <a class="chip" href="list.html?cat=honey" style="--c:#c9a35b">عسل ومكسرات</a>
+    <a class="chip" href="list.html?cat=dairy" style="--c:#4aa3df">ألبان</a>
   </div>
 
-  <div class="title" id="items"><h2>طازج اليوم</h2><a href="#">كل المنتجات</a></div>
-  <div class="grid">
-    <article class="item"><div class="item__img" style="--bg:#ffe6df"><span class="tag tag--sale">خصم ١٥٪</span><svg viewBox="0 0 60 60"><circle cx="30" cy="34" r="20" fill="#ff6b4a"/><path d="M30 14c0-6 6-8 10-6-2 5-6 7-10 6z" fill="#7fc241"/></svg></div><h3>طماطم عضوية</h3><small>الكيلو · مزرعة الواحة</small><div class="item__foot"><span class="item__price">١٢ ر.س</span><div class="qty" data-qty><button aria-label="نقص">−</button><output>١</output><button aria-label="زيادة">+</button></div></div></article>
-    <article class="item"><div class="item__img" style="--bg:#eaf5dc"><span class="tag">عضوي</span><svg viewBox="0 0 60 60"><ellipse cx="30" cy="34" rx="22" ry="18" fill="#8bc34a"/><path d="M16 30c8-4 20-4 28 0" stroke="#5f9a2c" stroke-width="3" fill="none"/></svg></div><h3>خس رومين</h3><small>الحبة · مزرعة الواحة</small><div class="item__foot"><span class="item__price">٧ ر.س</span><div class="qty" data-qty><button aria-label="نقص">−</button><output>١</output><button aria-label="زيادة">+</button></div></div></article>
-    <article class="item"><div class="item__img" style="--bg:#fff0d9"><svg viewBox="0 0 60 60"><path d="M30 8c14 8 18 30 0 46C12 38 16 16 30 8z" fill="#ff9f1c"/><path d="M30 8c0-4 3-6 6-6" stroke="#7fc241" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div><h3>جزر بلدي</h3><small>الكيلو · مزرعة النيل</small><div class="item__foot"><span class="item__price">٩ ر.س</span><div class="qty" data-qty><button aria-label="نقص">−</button><output>١</output><button aria-label="زيادة">+</button></div></div></article>
-    <article class="item"><div class="item__img" style="--bg:#f3e4f7"><span class="tag">موسمي</span><svg viewBox="0 0 60 60"><circle cx="30" cy="32" r="20" fill="#b14ac9"/><circle cx="23" cy="26" r="4" fill="#d58be6"/></svg></div><h3>توت بري</h3><small>علبة ٢٥٠ جم</small><div class="item__foot"><span class="item__price">٢٨ ر.س</span><div class="qty" data-qty><button aria-label="نقص">−</button><output>١</output><button aria-label="زيادة">+</button></div></div></article>
-  </div>
+  <div class="title" id="items"><h2>طازج اليوم</h2><a href="list.html">كل المنتجات</a></div>
+  <div class="grid" data-kit-grid data-limit="4"></div>
 
   <section class="steps" aria-label="كيف نوصّل طلبك">
     <div class="step"><h3>اختار طلبك</h3><p>أضف الخضار والفاكهة اللي تعجبك للسلة.</p></div>
@@ -63,25 +55,9 @@
 
 </main>
 
-<footer class="foot"><b>خضرة</b>طازج من الأرض لبيتك · جميع الحقوق محفوظة ٢٠٢٦</footer>
+<div data-kit-foot></div>
 
-<div class="cartbar"><span>٣ منتجات في السلة</span><span>٤٨ ر.س ←</span></div>
-
-<script>
-document.querySelectorAll('[data-qty]').forEach(function (q) {
-  var out = q.querySelector('output'), n = 1;
-  var ar = function (v) { return String(v).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
-  q.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    n = Math.max(1, n + (b.textContent.trim() === '+' ? 1 : -1));
-    out.textContent = ar(n);
-  });
-});
-document.querySelectorAll('.chip').forEach(function (c) {
-  c.addEventListener('click', function () {
-    document.querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('is-on', x === c); });
-  });
-});
-</script>
+<script src="../_kit/kit.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

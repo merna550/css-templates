@@ -8,22 +8,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../_kit/kit.css">
 </head>
-<body>
+<body data-page="home">
 
 <div class="sky">
   <div class="wrap">
-    <header class="head">
-      <a class="head__logo" href="#">نجمة</a>
-      <nav aria-label="القائمة"><a href="#">الخواتم</a><a href="#">الأساور</a><a href="#">القلائد</a><a href="#">الأقراط</a></nav>
-      <a href="#" style="color:var(--rose)">السلة (١)</a>
-    </header>
+    <div data-kit-head></div>
     <section class="hero">
       <div>
         <span class="hero__tag">مجموعة الليل ٢٠٢٦</span>
         <h1>لمعة تشبه أحلى نجمة</h1>
         <p>مجوهرات مطلية بالذهب الوردي، مصممة لتلفت الأنظار بهدوء.</p>
-        <a class="btn" href="#gems">اكتشفي المجموعة</a>
+        <a class="btn" href="list.html">اكتشفي المجموعة</a>
       </div>
       <div class="ring" aria-hidden="true">
         <div class="ring__orbit"></div><div class="ring__orbit ring__orbit--2"></div>
@@ -36,18 +33,17 @@
 <main class="wrap">
   <section class="section" id="gems">
     <h2>الأكثر لمعاناً</h2>
-    <div class="grid">
-      <article class="gem"><div class="gem__img"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="58" r="28" stroke="#e8b4a0" stroke-width="8"/><path d="M50 14l12 14-12 12-12-12z" fill="#f6e3c8"/></svg></div><h3>خاتم سوليتير</h3><small>ذهب وردي ١٨ قيراط</small><span class="price">٤٨٠ ر.س</span><button>أضيفيه للسلة</button></article>
-      <article class="gem"><div class="gem__img"><svg viewBox="0 0 100 100" fill="none"><path d="M16 30c0 40 68 40 68 0" stroke="#e8b4a0" stroke-width="5"/><circle cx="50" cy="66" r="12" fill="#f6e3c8"/><circle cx="50" cy="66" r="5" fill="#e8b4a0"/></svg></div><h3>قلادة هلال</h3><small>فضة مطلية بالذهب</small><span class="price">٣٢٠ ر.س</span><button>أضيفيه للسلة</button></article>
-      <article class="gem"><div class="gem__img"><svg viewBox="0 0 100 100" fill="none"><ellipse cx="50" cy="50" rx="36" ry="22" stroke="#e8b4a0" stroke-width="7"/><ellipse cx="50" cy="50" rx="36" ry="22" stroke="#f6e3c8" stroke-width="2" stroke-dasharray="3 7"/></svg></div><h3>سوار الندى</h3><small>ستانلس مضاد للصدأ</small><span class="price">٢١٠ ر.س</span><button>أضيفيه للسلة</button></article>
-      <article class="gem"><div class="gem__img"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="16" r="6" stroke="#e8b4a0" stroke-width="3"/><path d="M50 22v14M50 36l-13 26 13 22 13-22z" stroke="#e8b4a0" stroke-width="4" stroke-linejoin="round"/><path d="M50 36l-13 26h26z" fill="#f6e3c8" opacity=".85"/></svg></div><h3>قرط ماسة</h3><small>زركون مشغول يدوياً</small><span class="price">٢٦٠ ر.س</span><button>أضيفيه للسلة</button></article>
-    </div>
+    <div class="grid" data-kit-grid data-limit="4"></div>
+    <p class="more"><a href="list.html">شوفي كل المجموعة ←</a></p>
   </section>
 
-  <section class="quote"><p>الأناقة هي أن <em>تلمعي</em> بدون ضجيج</p></section>
+  <section class="quote"><p>الأناقة هي أن <em>تلمعي</em> بدون ضجيج</p>
+    <a class="btn" href="list.html">تسوقي الآن</a></section>
 </main>
 
-<footer class="foot">نجمة · شحن مجاني فوق ٣٠٠ ر.س · جميع الحقوق محفوظة ٢٠٢٦</footer>
+<div data-kit-foot></div>
 
+<script src="../_kit/kit.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

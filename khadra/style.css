@@ -107,3 +107,10 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); text-wrap: balance; }
   .cartbar { display: flex; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.item__img { text-decoration: none; }
+.item__add { width: 100%; margin-top: 10px; padding: 9px; border: 2px solid var(--leaf); border-radius: 999px; background: none; color: var(--leaf); font: inherit; font-weight: 800; cursor: pointer; transition: background .2s, color .2s; }
+.item__add:hover { background: var(--leaf); color: #fff; }
+.cartbar { text-decoration: none; }
+.bar__cart b { font-weight: 800; }
+.bar__search { min-width: 0; } .bar__search input { width: 100%; }

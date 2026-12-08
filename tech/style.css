@@ -115,3 +115,9 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
   .buy button { width: auto; margin: 0; padding-inline: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.featured { margin-block: 30px; }
+.featured .list__head a { color: var(--hot); font-weight: 700; }
+.prod h3 a:hover { color: var(--hot); }
+.k-grid .prod { width: 100%; }
+@media (max-width: 760px) { .top__links { display: flex; gap: 12px; font-size: 13px; } .top__row { flex-wrap: wrap; } .prod { grid-template-columns: 1fr; } .prod__img { max-height: 190px; } .buy { align-items: stretch; } }

@@ -1,0 +1,97 @@
+/* صفحات داخلية مشتركة. الألوان والخطوط تأتي من متغيرات --k-* التي يضبطها site.js لكل قالب. */
+.k-wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 70px; color: var(--k-ink, #222); }
+.k-wrap h1, .k-wrap h2, .k-wrap h3 { font-family: var(--k-display, inherit); }
+.k-wrap a { color: inherit; }
+.k-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 6px 0 18px; }
+.k-head h1, .k-head h2, .k-title { margin: 0; font-size: clamp(26px, 4vw, 38px); line-height: 1.2; }
+.k-head span, .k-head a { color: var(--k-mute, #777); font-size: 15px; }
+.k-head a:hover { color: var(--k-accent); }
+.k-title { margin-bottom: 20px; }
+.k-crumbs { margin: 0 0 14px; color: var(--k-mute); font-size: 14px; }
+.k-crumbs a:hover { color: var(--k-accent); }
+
+/* شريط البحث والفرز */
+.k-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.k-bar input[type="search"], .k-bar select, .k-field input, .k-field textarea { padding: 12px 16px; border: 1px solid var(--k-line); border-radius: var(--k-radius, 14px); background: var(--k-surface); color: var(--k-ink); font: inherit; }
+.k-bar input[type="search"] { flex: 1 1 220px; }
+.k-bar input:focus, .k-bar select:focus, .k-field input:focus, .k-field textarea:focus { outline: 2px solid var(--k-accent); outline-offset: 1px; }
+.k-range { display: flex; align-items: center; gap: 10px; color: var(--k-mute); font-size: 14px; }
+.k-range b { color: var(--k-ink); min-width: 86px; }
+.k-range input { accent-color: var(--k-accent); width: 130px; }
+.k-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.k-chip, .k-pick { padding: 8px 18px; border: 1px solid var(--k-line); border-radius: 999px; background: var(--k-surface); color: var(--k-ink); font: inherit; font-size: 15px; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+.k-chip:hover, .k-pick:hover { transform: translateY(-2px); }
+.k-chip.on, .k-pick.on { background: var(--k-accent); border-color: var(--k-accent); color: var(--k-accent-ink, #fff); }
+.k-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--k-card, 230px), 1fr)); gap: 20px; align-items: start; }
+.k-empty { grid-column: 1 / -1; padding: 50px 0; text-align: center; color: var(--k-mute); }
+.k-empty a { color: var(--k-accent); font-weight: 700; text-decoration: underline; }
+
+/* تفاصيل المنتج */
+.k-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; margin-bottom: 50px; }
+.k-detail__img { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: calc(var(--k-radius, 14px) * 1.6); background: var(--tint, var(--k-surface)); overflow: hidden; border: 1px solid var(--k-line); }
+.k-detail__img > svg { width: 56%; height: auto; max-height: 78%; }
+.k-tag { position: absolute; top: 16px; inset-inline-start: 16px; padding: 4px 14px; border-radius: 999px; background: var(--k-accent); color: var(--k-accent-ink, #fff); font-size: 13px; font-weight: 700; }
+.k-detail__info h1 { margin: 0; font-size: clamp(28px, 4.2vw, 44px); line-height: 1.15; }
+.k-sub { margin: 4px 0 0; color: var(--k-mute); }
+.k-price { margin: 12px 0; font-size: 28px; font-weight: 800; color: var(--k-accent); }
+.k-price s { margin-inline-start: 12px; color: var(--k-mute); font-size: 18px; font-weight: 400; }
+.k-desc { max-width: 46ch; color: var(--k-mute); font-size: 17px; }
+.k-opt { margin: 18px 0; }
+.k-opt b { display: block; margin-bottom: 8px; }
+.k-opt__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.k-buy { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 22px 0; }
+.k-qty { display: inline-flex; align-items: center; border: 1px solid var(--k-line); border-radius: 999px; background: var(--k-surface); }
+.k-qty button { width: 38px; height: 38px; border: 0; background: none; color: var(--k-ink); font-size: 20px; cursor: pointer; border-radius: 50%; }
+.k-qty button:hover { color: var(--k-accent); }
+.k-qty output { min-width: 28px; text-align: center; font-weight: 700; }
+.k-btn { display: inline-block; padding: 13px 30px; border: 0; border-radius: 999px; background: var(--k-accent); color: var(--k-accent-ink, #fff); font: inherit; font-weight: 800; cursor: pointer; text-align: center; transition: transform .2s, filter .2s; }
+.k-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.k-facts { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--k-line); }
+.k-facts div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--k-line); }
+.k-facts dt { color: var(--k-mute); }
+.k-facts dd { margin: 0; font-weight: 700; text-align: end; }
+
+/* السلة */
+.k-cart { display: grid; grid-template-columns: 1fr 340px; gap: 30px; align-items: start; }
+.k-row { display: grid; grid-template-columns: 92px 1fr auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--k-line); }
+.k-row__img { display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: var(--k-radius, 14px); background: var(--tint, var(--k-surface)); border: 1px solid var(--k-line); overflow: hidden; }
+.k-row__img svg { width: 60%; height: auto; max-height: 80%; }
+.k-row__info { display: grid; gap: 4px; justify-items: start; }
+.k-row__info small { color: var(--k-mute); }
+.k-row__end { display: grid; gap: 6px; justify-items: end; }
+.k-link { border: 0; background: none; padding: 0; color: var(--k-mute); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+.k-link:hover { color: var(--k-accent); }
+.k-sum { position: sticky; top: 16px; padding: 24px; border-radius: calc(var(--k-radius, 14px) * 1.4); background: var(--k-surface); border: 1px solid var(--k-line); display: grid; gap: 10px; }
+.k-sum h3 { margin: 0 0 4px; }
+.k-sum p { display: flex; justify-content: space-between; margin: 0; }
+.k-sum small { color: var(--k-mute); }
+.k-sum__total { padding-top: 12px; border-top: 1px solid var(--k-line); font-size: 20px; font-weight: 800; }
+.k-done { max-width: 520px; margin: 50px auto; text-align: center; display: grid; gap: 14px; justify-items: center; }
+
+/* النماذج + من نحن */
+.k-form { display: grid; gap: 14px; margin-top: 14px; }
+.k-form h2 { margin: 0; }
+.k-field { display: grid; gap: 6px; }
+.k-field span { font-size: 14px; color: var(--k-mute); }
+.k-field textarea { resize: vertical; }
+.k-err { margin: 0; color: #e0566a; font-size: 14px; }
+.k-card { padding: 26px; border-radius: calc(var(--k-radius, 14px) * 1.4); background: var(--k-surface); border: 1px solid var(--k-line); align-self: start; }
+.k-card small { color: var(--k-mute); }
+.k-about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+.k-about h1 { margin: 0 0 8px; font-size: clamp(30px, 4.6vw, 46px); }
+.k-lead { font-size: 20px; color: var(--k-accent); font-weight: 700; }
+.k-about p { color: var(--k-mute); }
+.k-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+.k-stats div { padding: 16px; border-radius: var(--k-radius, 14px); background: var(--k-surface); border: 1px solid var(--k-line); text-align: center; }
+.k-stats b { display: block; font-size: 26px; color: var(--k-accent); font-family: var(--k-display, inherit); }
+.k-stats span { font-size: 13px; color: var(--k-mute); }
+.k-toast { position: fixed; bottom: 26px; inset-inline: 0; margin-inline: auto; width: max-content; max-width: 90vw; padding: 12px 24px; border-radius: 999px; background: var(--k-ink); color: var(--k-bg, #fff); font-weight: 700; z-index: 99; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .3s, transform .3s; }
+.k-toast.show { opacity: 1; transform: none; }
+
+@media (max-width: 760px) {
+  .k-detail, .k-cart, .k-about { grid-template-columns: 1fr; gap: 24px; }
+  .k-row { grid-template-columns: 70px 1fr; } .k-row__end { grid-column: 1 / -1; grid-auto-flow: column; justify-content: space-between; align-items: center; }
+  .k-grid { grid-template-columns: repeat(var(--k-cols-m, 2), 1fr); gap: 12px; }
+  .k-sum { position: static; }
+}
+@media (prefers-reduced-motion: reduce) { .k-chip, .k-btn, .k-toast { transition: none; } }

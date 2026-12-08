@@ -88,3 +88,12 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); text-wrap: balance; }
   .ring__orbit--2 { width: 190px; height: 190px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.more { margin: 22px 0 0; text-align: center; }
+.more a { color: var(--rose); border-bottom: 1px solid currentColor; }
+.quote .btn { margin-top: 18px; }
+.gem__img, .gem h3 a { text-decoration: none; }
+.head nav a[aria-current="page"] { color: var(--rose); }
+.head__cart { color: var(--rose); }
+.foot a { text-decoration: underline; }
+@media (max-width: 760px) { .head { flex-wrap: wrap; gap: 8px 14px; } .head nav { display: flex; order: 3; width: 100%; gap: 16px; overflow-x: auto; font-size: 14px; } }

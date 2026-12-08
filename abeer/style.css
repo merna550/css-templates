@@ -95,3 +95,8 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; text
   .story__art { max-width: 300px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.more { margin: 18px 0 0; text-align: center; }
+.more a { color: var(--gold); border-bottom: 1px solid currentColor; }
+.head__nav a[aria-current="page"] { color: var(--gold); }
+@media (max-width: 760px) { .head__row { flex-wrap: wrap; justify-content: center; gap: 6px 18px; } .head__nav { display: flex; order: 3; width: 100%; justify-content: center; gap: 18px; } .head__side { gap: 12px; } }

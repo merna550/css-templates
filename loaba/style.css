@@ -99,3 +99,8 @@ h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 800; text
   .sticker { width: 80px; height: 80px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1 !important; transform: none !important; } }
+
+.card h3 a:hover { color: var(--coral); }
+.card__img { text-decoration: none; }
+.foot a { text-decoration: underline; }
+@media (max-width: 760px) { .head { flex-wrap: wrap; gap: 8px; } .head nav { display: flex; flex-wrap: wrap; width: 100%; gap: 8px; } .pill { padding: 6px 14px; font-size: 14px; } }
